@@ -7,10 +7,10 @@ import projectImg from "@/assets/nene-project.jpg";
 export const Route = createFileRoute("/project")({
   head: () => ({
     meta: [
-      { title: "Project — 心象写真 | Nene Akagi" },
-      { name: "description", content: "朱樹音々（Nene Akagi）が提唱する心象写真。写真を通して内面を可視化する表現手法と実践プログラム。" },
-      { property: "og:title", content: "Project — 心象写真 | Nene Akagi" },
-      { property: "og:description", content: "Drawing the inner contour through photography — the Shinshō Shashin practice by Nene Akagi." },
+      { title: "Services — 心象写真の活動・ご依頼 | Nene Akagi" },
+      { name: "description", content: "朱樹音々（Nene Akagi）の心象写真の個人セッションとワークショップ。自分で撮った写真を見つめ、自己対話を通して感情を整理し、自己理解を深めます。講演・共同研究のご案内も掲載しています。" },
+      { property: "og:title", content: "Services — 心象写真の活動・ご依頼 | Nene Akagi" },
+      { property: "og:description", content: "Explore Shinshō Shashin with Nene Akagi through personal sessions and workshops, or get in touch about talks and collaborative research." },
       { property: "og:url", content: "https://neneakagi.com/project" },
       { property: "og:image", content: `https://neneakagi.com${projectImg}` },
       { name: "twitter:image", content: `https://neneakagi.com${projectImg}` },
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/project")({
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: "https://neneakagi.com/" },
-          { "@type": "ListItem", position: 2, name: "Project", item: "https://neneakagi.com/project" },
+          { "@type": "ListItem", position: 2, name: "Services", item: "https://neneakagi.com/project" },
         ],
       }),
     }],
@@ -62,7 +62,7 @@ function Project() {
         </div>
         <div className="max-w-[1100px] mx-auto px-6 -mt-20 relative">
           <div className="bg-background pt-12 pr-0 md:pr-20">
-            <p className="font-sans text-[11px] text-ember">PROJECT</p>
+            <p className="font-sans text-[11px] text-ember">SERVICES</p>
             <h1 className="font-display text-4xl md:text-6xl mt-4 leading-[1.1]">
               <T
                 ja={<>心象写真<br/><em className="italic font-light">— Shinshō Shashin</em></>}
@@ -93,8 +93,8 @@ function Project() {
       </section>
 
       <section className="max-w-[1200px] mx-auto px-6 lg:px-12 py-24">
-        <p className="font-sans text-[11px] text-ember">PROGRAMS</p>
-        <h2 className="font-display text-3xl md:text-4xl mt-4"><T ja="活動内容" en="What I offer" /></h2>
+        <p className="font-sans text-[11px] text-ember">Services</p>
+        <h2 className="font-display text-3xl md:text-4xl mt-4"><T ja="── 活動・ご依頼" en="What I offer" /></h2>
         <div className="hairline w-12 my-10" />
 
         <div className="grid md:grid-cols-3 gap-px bg-border">

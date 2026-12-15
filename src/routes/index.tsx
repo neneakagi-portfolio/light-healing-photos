@@ -7,10 +7,10 @@ import hero from "@/assets/nene-hero.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "朱樹音々 | Nene Akagi | Photographer・Researcher" },
-      { name: "description", content: "写真家・研究者 朱樹音々（Nene Akagi）公式サイト。心象写真の研究・展示・講演・プロジェクト・学会発表・最新情報を掲載。" },
-      { property: "og:title", content: "朱樹音々 | Nene Akagi | Photographer・Researcher" },
-      { property: "og:description", content: "写真家・研究者 朱樹音々（Nene Akagi）公式サイト。心象写真の研究・展示・講演・プロジェクト・学会発表・最新情報。" },
+      { title: "朱樹音々（Nene Akagi）｜写真家・研究者｜心象写真" },
+      { name: "description", content: "写真家・研究者 朱樹音々（Nene Akagi）の公式サイト。光と影を通して人間の多面性と生き様を描き、写真芸術と心理学を融合した「心象写真」の研究を通して、自己理解と自己対話の可能性を探求しています。" },
+      { property: "og:title", content: "朱樹音々（Nene Akagi）｜写真家・研究者｜心象写真" },
+      { property: "og:description", content: "写真家・研究者 朱樹音々（Nene Akagi）の公式サイト。光と影を通して人間の多面性と生き様を描き、写真芸術と心理学を融合した「心象写真」の研究を通して、自己理解と自己対話の可能性を探求しています。" },
       { property: "og:url", content: "https://neneakagi.com/" },
       { property: "og:image", content: `https://neneakagi.com${hero}` },
       { property: "og:image:alt", content: "Nene Akagi — portrait" },
@@ -40,23 +40,23 @@ function Home() {
                 ja={
                   <>
                     <span className="block">写真家・研究者　朱樹音々（Nene Akagi）</span>
-                    <span className="block mt-4">2000年から現在まで写真活動を続けながら、<span className="text-foreground">「心象写真」</span>という独自のアプローチを提唱。</span>
-                    <span className="block mt-4">言葉になる前の感情、記憶、感覚。人の内側に存在する“まだ輪郭を持たない景色”を、写真という行為を通して可視化しています。</span>
-                    <span className="block mt-4">アート、心理、非言語コミュニケーションの交差点から、新しい自己理解のあり方を探求しています。</span>
+                    <span className="block mt-4">光と影を通して、人間の多面性と生き様を描く。</span>
+                    <span className="block mt-4">言葉になる前の感情、記憶、無意識。<br/>人の内側にある、まだ輪郭を持たない景色を、写真という表現を通して可視化しています。</span>
+                    <span className="block mt-4">写真芸術と心理学を融合した<span className="text-foreground">「心象写真」</span>の研究を通して、自己理解と自己対話の可能性を探求しています。</span>
                   </>
                 }
                 en={
                   <>
-                    <span className="block">Since 2000, Nene Akagi has continued her photographic practice while developing her original approach, <span className="text-foreground">Shinshō Shashin</span>.</span>
-                    <span className="block mt-4">Emotions, memories and sensations that precede language — the "landscapes that do not yet have an outline" — are made visible through the act of photography.</span>
-                    <span className="block mt-4">From the intersection of art, psychology and non-verbal communication, she explores new ways of self-understanding.</span>
+                    <span className="block">Through light and shadow, Nene Akagi portrays the many facets of who we are and how we live.</span>
+                    <span className="block mt-4">Emotions, memories, the unconscious.<br/>Her photographs give shape to the landscapes within us before we can put them into words.</span>
+                    <span className="block mt-4">Her research into <span className="text-foreground">Shinshō Shashin</span> brings photographic art and psychology together to explore self-understanding and inner dialogue.</span>
                   </>
                 }
               />
             </p>
             <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-4 reveal reveal-4">
               <Link to="/project" className="group inline-flex items-center gap-3 border-b border-foreground pb-1 font-sans text-[11px]">
-                ABOUT THE PROJECT
+                VIEW SERVICES
                 <span className="transition-transform duration-500 group-hover:translate-x-2">→</span>
               </Link>
               <Link to="/contact" className="font-sans text-[11px] text-muted-foreground hover:text-ember transition-colors">

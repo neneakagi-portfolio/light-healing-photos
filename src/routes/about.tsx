@@ -7,7 +7,7 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About | Nene Akagi | 朱樹音々 プロフィール" },
-      { name: "description", content: "写真家・研究者 朱樹音々（Nene Akagi）のプロフィールと活動概要。心象写真を軸に、展示・講演・研究を国内外で展開。" },
+      { name: "description", content: "写真家・研究者 朱樹音々（Nene Akagi）のプロフィール。写真芸術と心理学を結ぶ「心象写真」の研究や、国内外での展示、講演、ワークショップを紹介します。" },
       { property: "og:title", content: "About | Nene Akagi | 朱樹音々 プロフィール" },
       { property: "og:description", content: "写真家・研究者 朱樹音々（Nene Akagi）のプロフィールと活動概要。" },
       { property: "og:url", content: "https://neneakagi.com/about" },

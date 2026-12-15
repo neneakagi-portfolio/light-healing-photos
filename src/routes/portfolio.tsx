@@ -12,7 +12,7 @@ export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
       { title: "Portfolio | Nene Akagi | Contemporary Photography" },
-      { name: "description", content: "朱樹音々（Nene Akagi）の代表作品集。心象写真シリーズ、肖像、風景、抽象。" },
+      { name: "description", content: "朱樹音々（Nene Akagi）の現代写真作品集。「浄化」「共存」「再生」など、光と影を通して人間の多面性を描く心象写真を紹介します。" },
       { property: "og:title", content: "Portfolio | Nene Akagi | Contemporary Photography" },
       { property: "og:description", content: "Selected works from the Shinshō Shashin practice by Nene Akagi." },
       { property: "og:url", content: "https://neneakagi.com/portfolio" },

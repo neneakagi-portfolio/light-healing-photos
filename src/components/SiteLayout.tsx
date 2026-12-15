@@ -20,7 +20,7 @@ const nav = [
   { to: "/", label: { ja: "TOP", en: "TOP" } },
   { to: "/about", label: { ja: "ABOUT", en: "ABOUT" } },
   { to: "/biography", label: { ja: "BIOGRAPHY", en: "BIOGRAPHY" } },
-  { to: "/project", label: { ja: "PROJECT", en: "PROJECT" } },
+  { to: "/project", label: { ja: "SERVICES", en: "SERVICES" } },
   { to: "/portfolio", label: { ja: "PORTFOLIO", en: "PORTFOLIO" } },
   { to: "/news", label: { ja: "NEWS", en: "NEWS" } },
   { to: "/contact", label: { ja: "CONTACT", en: "CONTACT" } },
