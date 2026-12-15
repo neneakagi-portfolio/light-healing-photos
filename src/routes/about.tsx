@@ -7,7 +7,7 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About | Nene Akagi | 朱樹音々 プロフィール" },
-      { name: "description", content: "写真家・研究者 朱樹音々（Nene Akagi）のプロフィールと活動概要。Inner Vision Photography（心象写真）を軸に、展示・講演・研究を国内外で展開。" },
+      { name: "description", content: "写真家・研究者 朱樹音々（Nene Akagi）のプロフィールと活動概要。心象写真を軸に、展示・講演・研究を国内外で展開。" },
       { property: "og:title", content: "About | Nene Akagi | 朱樹音々 プロフィール" },
       { property: "og:description", content: "写真家・研究者 朱樹音々（Nene Akagi）のプロフィールと活動概要。" },
       { property: "og:url", content: "https://neneakagi.com/about" },
@@ -47,7 +47,7 @@ function About() {
                 <>
                   <p className="font-jp">大分県出身。</p>
                   <p className="font-jp">19歳より写真をはじめ、モナコ、フランスなど、国内外で作品を発表。<br/>2016年、モナコ・日本芸術祭にて芸術創造賞を受賞。作品はユネスコ公認 国際美術連盟モナコ公国委員会に永久収蔵。</p>
-                  <p className="font-jp">写真を“記録”ではなく、<span className="text-foreground">内面と対話するためのメディア</span>として捉え直し、感情・記憶・無意識のイメージを可視化する手法<span className="text-foreground">「心象写真（Inner Vision Photography）」</span>を探求している。</p>
+                  <p className="font-jp">写真を“記録”ではなく、<span className="text-foreground">内面と対話するためのメディア</span>として捉え直し、感情・記憶・無意識のイメージを可視化する手法<span className="text-foreground">「心象写真」</span>を探求している。</p>
                   <p className="font-jp">個人セッション、展示、ワークショップ、企業研修、講演、共同研究などを通して、写真を見ることそのものが、自分を理解する体験となる場を、国内外でひらいている。</p>
                   <p className="font-jp">静かな対話と、被写体への深いまなざし。<br/>一枚の写真が、誰かの人生に小さな光を残せたら——そう願いながら。</p>
                 </>
@@ -56,7 +56,7 @@ function About() {
                 <>
                   <p>From Ōita, Japan.</p>
                   <p>Began photographing at nineteen. Exhibited internationally in Monaco and France. In 2016, received the Art Creation Award at the Monaco–Japan Art Festival; the work was permanently archived by the UNESCO-affiliated International Association of Art, Monaco Committee.</p>
-                  <p>Approaches photography not as record, but as <span className="text-foreground">a medium for dialogue with the inner self</span>, exploring <span className="text-foreground">Inner Vision Photography (Shinshō Shashin)</span> — a practice of rendering emotion, memory and the unspoken visible.</p>
+                  <p>Approaches photography not as record, but as <span className="text-foreground">a medium for dialogue with the inner self</span>, exploring <span className="text-foreground">Shinshō Shashin</span> — a practice of rendering emotion, memory and the unspoken visible.</p>
                   <p>Through personal sessions, exhibitions, workshops, corporate programs, lectures and collaborative research, opens quiet spaces where looking at a photograph becomes a way of understanding oneself.</p>
                   <p>A quiet dialogue, and a steady gaze toward the subject. In the hope that a single photograph might leave a small light in someone's life.</p>
                 </>

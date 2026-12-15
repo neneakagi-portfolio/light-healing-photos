@@ -6,9 +6,9 @@ import { news } from "@/data/news";
 export const Route = createFileRoute("/news")({
   head: () => ({
     meta: [
-      { title: "News | Nene Akagi | Inner Vision Photography" },
+      { title: "News | Nene Akagi | Shinshō Shashin" },
       { name: "description", content: "朱樹音々（Nene Akagi）からのお知らせ。展示、ワークショップ、個人セッション、学会発表、執筆などの最新情報。" },
-      { property: "og:title", content: "News | Nene Akagi | Inner Vision Photography" },
+      { property: "og:title", content: "News | Nene Akagi | Shinshō Shashin" },
       { property: "og:description", content: "展示、ワークショップ、学会発表などのお知らせ。" },
       { property: "og:url", content: "https://neneakagi.com/news" },
     ],

@@ -7,13 +7,13 @@ import hero from "@/assets/nene-hero.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "朱樹音々 | Nene Akagi | Photographer・Researcher・Founder of Inner Vision Photography" },
-      { name: "description", content: "写真家・研究者 朱樹音々（Nene Akagi）公式サイト。Inner Vision Photography（心象写真）の研究・展示・講演・プロジェクト・学会発表・最新情報を掲載。" },
-      { property: "og:title", content: "朱樹音々 | Nene Akagi | Photographer・Researcher・Founder of Inner Vision Photography" },
-      { property: "og:description", content: "写真家・研究者 朱樹音々（Nene Akagi）公式サイト。Inner Vision Photography（心象写真）の研究・展示・講演・プロジェクト・学会発表・最新情報。" },
+      { title: "朱樹音々 | Nene Akagi | Photographer・Researcher" },
+      { name: "description", content: "写真家・研究者 朱樹音々（Nene Akagi）公式サイト。心象写真の研究・展示・講演・プロジェクト・学会発表・最新情報を掲載。" },
+      { property: "og:title", content: "朱樹音々 | Nene Akagi | Photographer・Researcher" },
+      { property: "og:description", content: "写真家・研究者 朱樹音々（Nene Akagi）公式サイト。心象写真の研究・展示・講演・プロジェクト・学会発表・最新情報。" },
       { property: "og:url", content: "https://neneakagi.com/" },
       { property: "og:image", content: `https://neneakagi.com${hero}` },
-      { property: "og:image:alt", content: "Nene Akagi — Inner Vision Photography portrait" },
+      { property: "og:image:alt", content: "Nene Akagi — portrait" },
       { name: "twitter:image", content: `https://neneakagi.com${hero}` },
     ],
     links: [{ rel: "canonical", href: "https://neneakagi.com/" }],
@@ -40,14 +40,14 @@ function Home() {
                 ja={
                   <>
                     <span className="block">写真家・研究者　朱樹音々（Nene Akagi）</span>
-                    <span className="block mt-4">2000年から現在まで写真活動を続けながら、<span className="text-foreground">「心象写真（Inner Vision Photography）」</span>という独自のアプローチを提唱。</span>
+                    <span className="block mt-4">2000年から現在まで写真活動を続けながら、<span className="text-foreground">「心象写真」</span>という独自のアプローチを提唱。</span>
                     <span className="block mt-4">言葉になる前の感情、記憶、感覚。人の内側に存在する“まだ輪郭を持たない景色”を、写真という行為を通して可視化しています。</span>
                     <span className="block mt-4">アート、心理、非言語コミュニケーションの交差点から、新しい自己理解のあり方を探求しています。</span>
                   </>
                 }
                 en={
                   <>
-                    <span className="block">Since 2000, Nene Akagi has continued her photographic practice while developing her original approach, <span className="text-foreground">Inner Vision Photography (Shinshō Shashin)</span>.</span>
+                    <span className="block">Since 2000, Nene Akagi has continued her photographic practice while developing her original approach, <span className="text-foreground">Shinshō Shashin</span>.</span>
                     <span className="block mt-4">Emotions, memories and sensations that precede language — the "landscapes that do not yet have an outline" — are made visible through the act of photography.</span>
                     <span className="block mt-4">From the intersection of art, psychology and non-verbal communication, she explores new ways of self-understanding.</span>
                   </>

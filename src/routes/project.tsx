@@ -7,10 +7,10 @@ import projectImg from "@/assets/nene-project.jpg";
 export const Route = createFileRoute("/project")({
   head: () => ({
     meta: [
-      { title: "Project — 心象写真 Inner Vision Photography | Nene Akagi" },
-      { name: "description", content: "朱樹音々（Nene Akagi）が提唱する Inner Vision Photography（心象写真）。写真を通して内面を可視化する表現手法と実践プログラム。" },
-      { property: "og:title", content: "Project — 心象写真 Inner Vision Photography | Nene Akagi" },
-      { property: "og:description", content: "Drawing the inner contour through photography — the Inner Vision Photography practice by Nene Akagi." },
+      { title: "Project — 心象写真 | Nene Akagi" },
+      { name: "description", content: "朱樹音々（Nene Akagi）が提唱する心象写真。写真を通して内面を可視化する表現手法と実践プログラム。" },
+      { property: "og:title", content: "Project — 心象写真 | Nene Akagi" },
+      { property: "og:description", content: "Drawing the inner contour through photography — the Shinshō Shashin practice by Nene Akagi." },
       { property: "og:url", content: "https://neneakagi.com/project" },
       { property: "og:image", content: `https://neneakagi.com${projectImg}` },
       { name: "twitter:image", content: `https://neneakagi.com${projectImg}` },
@@ -57,7 +57,7 @@ function Project() {
     <>
       <section className="relative">
         <div className="relative h-[60vh] md:h-[70vh] bg-sumi">
-          <img src={projectImg} alt="Inner Vision Photography（心象写真）プロジェクトのビジュアル / Visual for the Inner Vision Photography project by Nene Akagi" loading="lazy" width={1600} height={1280} className="absolute inset-0 w-full h-full object-cover" />
+          <img src={projectImg} alt="心象写真プロジェクトのビジュアル / Visual for the Shinshō Shashin project by Nene Akagi" loading="lazy" width={1600} height={1280} className="absolute inset-0 w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
         </div>
         <div className="max-w-[1100px] mx-auto px-6 -mt-20 relative">

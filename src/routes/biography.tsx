@@ -6,7 +6,7 @@ export const Route = createFileRoute("/biography")({
   head: () => ({
     meta: [
       { title: "Biography | Nene Akagi | Photographer & Researcher" },
-      { name: "description", content: "写真家・研究者 朱樹音々（Nene Akagi）の経歴・受賞・展示・出版・学会発表など、Inner Vision Photographyに至るまでの歩み。" },
+      { name: "description", content: "写真家・研究者 朱樹音々（Nene Akagi）の経歴・受賞・展示・出版・学会発表など、心象写真に至るまでの歩み。" },
       { property: "og:title", content: "Biography | Nene Akagi | Photographer & Researcher" },
       { property: "og:description", content: "朱樹音々（Nene Akagi）の経歴・受賞・展示・学会発表。" },
       { property: "og:url", content: "https://neneakagi.com/biography" },
@@ -46,9 +46,9 @@ const timeline = [
   { y: "2017.10", ja: "A.M.S.C 芸術家会員", en: "A.M.S.C Artist Member" },
   { y: "2026.1–2",ja: "Fine Art Photography Exhibition Vol.9 横浜赤レンガ倉庫 出展（日本文藝主催）", en: "Fine Art Photography Exhibition Vol.9, Yokohama Red Brick Warehouse (organized by Nihon Bungei)" },
   { y: "2026.6", ja: "第122回日本精神神経学会学術総会にて、精神科医・三木和平先生の教育講演に心象写真の作品が紹介される", en: "The 122nd Annual Meeting of the Japanese Society of Psychiatry and Neurology — photographic works introduced during an educational lecture by psychiatrist Dr. Kazuhei Miki" },
-  { y: "2026.6", ja: "第3回日本外来精神医学会学術総会 ポスター発表に参加。心象写真を非言語的な自己理解・感情認知へのアプローチとして研究発表", en: "The 3rd Annual Meeting of the Japanese Society of Outpatient Psychiatry — participated in the poster session presenting research on Inner Vision Photography as a non-verbal approach to self-understanding and emotional awareness" },
-  { y: "2026.6", ja: <>三木メンタルクリニック 研究ポスター院内掲示<br/>第3回日本外来精神医学会で発表した「Inner Vision Photography（心象写真）」の研究ポスターを院内にて継続掲示</>, en: <>Research poster displayed on an ongoing basis at Miki Mental Clinic — the poster on Inner Vision Photography (Shinshō Shashin) presented at the 3rd Annual Meeting of the Japanese Society of Outpatient Psychiatry</> },
-  { y: "2026.9", ja: "第57回日本芸術療法学会学術大会 口頭発表「心象写真による自己理解とセルフコントロールを促す実践研究―スマートフォンを用いたセルフケアの可能性―」 Inner Vision Photography（心象写真）について、自身の長年の実践をもとに、写真表現を通した自己対話・自己理解・セルフコントロールへの可能性を発表", en: "The 57th Annual Conference of the Japanese Society of Art Therapy — oral presentation “A Practice Study Promoting Self-Understanding and Self-Control through Shinshō Shashin (Inner Vision Photography) — The Potential of Smartphone-Based Self-Care”. Drawing on her long-standing practice of Inner Vision Photography, she presented its possibilities for self-dialogue, self-understanding, and self-control through photographic expression" },
+  { y: "2026.6", ja: "第3回日本外来精神医学会学術総会 ポスター発表に参加。心象写真を非言語的な自己理解・感情認知へのアプローチとして研究発表", en: "The 3rd Annual Meeting of the Japanese Society of Outpatient Psychiatry — participated in the poster session presenting research on Shinshō Shashin as a non-verbal approach to self-understanding and emotional awareness" },
+  { y: "2026.6", ja: <>三木メンタルクリニック 研究ポスター院内掲示<br/>第3回日本外来精神医学会で発表した「心象写真」の研究ポスターを院内にて継続掲示</>, en: <>Research poster displayed on an ongoing basis at Miki Mental Clinic — the poster on Shinshō Shashin presented at the 3rd Annual Meeting of the Japanese Society of Outpatient Psychiatry</> },
+  { y: "2026.9", ja: "第57回日本芸術療法学会学術大会 口頭発表「心象写真による自己理解とセルフコントロールを促す実践研究―スマートフォンを用いたセルフケアの可能性―」 心象写真について、自身の長年の実践をもとに、写真表現を通した自己対話・自己理解・セルフコントロールへの可能性を発表", en: "The 57th Annual Conference of the Japanese Society of Art Therapy — oral presentation “A Practice Study Promoting Self-Understanding and Self-Control through Shinshō Shashin — The Potential of Smartphone-Based Self-Care”. Drawing on her long-standing practice of Shinshō Shashin, she presented its possibilities for self-dialogue, self-understanding, and self-control through photographic expression" },
 ];
 
 function Biography() {
