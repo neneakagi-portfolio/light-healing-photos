@@ -157,8 +157,8 @@ function Cycle() {
   const ja = lang === "ja";
   const steps = ja ? ["気づく", "考える", "選ぶ", "行動する", "振り返る"] : ["Notice", "Think", "Choose", "Act", "Reflect"];
   const name = ja ? "自律" : "Autonomy";
-  const meaning = ja ? "自分の人生を自分で選ぶ" : "Choose your own path in life";
-  const summary = [name, meaning, [...steps, steps[0]].join(" → ")].join(ja ? "。" : ". ");
+  const meaning = ja ? ["自分の人生を", "自分で選ぶ"] : ["Choose your own", "path in life"];
+  const summary = [name, meaning.join(ja ? "" : " "), [...steps, steps[0]].join(" → ")].join(ja ? "。" : ". ");
   return (
     <section className="ps-cycle" id="cycle">
       <Heading ja="自律の循環" en="The cycle of autonomy" label="CYCLE" />
@@ -182,7 +182,7 @@ function Cycle() {
           {steps.map((word) => <span key={word}>{word}</span>)}
         </div>
         <span className="ps-cycle-name">{name}</span>
-        <span className="ps-cycle-meaning">{meaning}</span>
+        <span className="ps-cycle-meaning">{meaning[0]}{ja ? "" : " "}<br />{meaning[1]}</span>
       </div>
     </section>
   );
@@ -281,13 +281,16 @@ function PersonalSession() {
   const navigate = Route.useNavigate();
 
   function selectLanguage(next: typeof lang) {
+    // The seven steps above the diagram take more rows in English on mobile.
+    const cycle = document.getElementById("cycle")?.getBoundingClientRect();
+    const keepCycle = !!cycle && cycle.top < window.innerHeight / 2 && cycle.bottom > 160;
     site.setLang(next);
     void navigate({
       search: (prev) => ({ ...prev, lang: next }),
-      hash: (prev) => prev,
+      hash: (prev) => keepCycle ? "cycle" : prev,
       replace: true,
-      resetScroll: false,
-      hashScrollIntoView: false,
+      resetScroll: keepCycle,
+      hashScrollIntoView: keepCycle ? { behavior: "instant" } : false,
     });
   }
 
