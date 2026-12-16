@@ -142,7 +142,7 @@ function Process() {
         ))}
       </ol>
       <div className="ps-caption">
-        <p><T ja="撮影と編集はご自身で行います。特別な撮影技術は必要ありません。"
+        <p><T ja={<>撮影と編集はご自身で行います。<span>特別な撮影技術は必要ありません。</span></>}
               en="You take and edit the photographs yourself. No special photography skills are needed." /></p>
         <Link to="/about"><T ja="心象写真について詳しく知る" en="Learn more about 心象写真" /> <span aria-hidden="true">→</span></Link>
       </div>
@@ -215,16 +215,16 @@ function Sessions() {
           <li><T ja="日常生活での写真と自己対話の実践" en="Photography and inner dialogue in everyday life" /></li>
           <li><T ja="修了後のオリジナル実践ガイド" en="An original practice guide after completion" /></li>
         </ul>
-        <p className="ps-note"><T ja="本セッションへの参加には、事前にトライアルセッションの受講が必要です。"
+        <p className="ps-note"><T ja={<>本セッションへの参加には、<span>事前にトライアルセッションの</span><span>受講が必要です。</span></>}
           en="Please complete a trial session before joining the full program." /></p>
       </section>
       <section className="ps-trial">
         <Heading ja="トライアルセッション" en="Trial session" label="TRIAL" />
         <p className="ps-price"><span><T ja="90分" en="90 min" /> ／ </span>¥16,500</p>
         <p><T ja="マンツーマン" en="One-to-one" /></p>
-        <p><T ja="心象写真を実際に体験しながら、現在の課題や目的を整理し、継続プログラムへの参加を検討する。"
+        <p><T ja={<>心象写真を実際に体験しながら、<span>現在の課題や目的を整理し、</span><span>継続プログラムへの参加を検討する。</span></>}
               en="Experience 心象写真, clarify your current challenges and goals, and consider whether the full program is right for you." /></p>
-        <p className="ps-note"><T ja="トライアルのみの参加も可能です。本セッションへの参加は任意です。"
+        <p className="ps-note"><T ja={<>トライアルのみの参加も可能です。<span>本セッションへの参加は任意です。</span></>}
               en="You may take the trial on its own. Joining the full program is optional." /></p>
       </section>
     </div>

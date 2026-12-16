@@ -216,7 +216,8 @@
   .ps-start .ps-num { width: 2rem; text-align: center; }
   .ps-full { padding: 1.65rem 1.25rem; }
   .ps-full li + li { margin-top: .3rem; }
-  .ps-full li, .ps-note, .ps-trial p:not(.ps-price), .ps-caption p { text-wrap: balance; }
+  .ps-full li, .ps-note, .ps-trial p:not(.ps-price) { text-wrap: balance; }
+  .ps-caption p span, .ps-note span, .ps-trial p:not(.ps-price) span { display: inline-block; }
   .ps-offers { scroll-margin-top: 4rem; }
   .ps-price { letter-spacing: .025em; }
   .ps-page:lang(en) .ps-faq summary { letter-spacing: 0; }
