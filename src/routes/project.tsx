@@ -32,7 +32,7 @@ export const Route = createFileRoute("/project")({
 });
 
 const programs = [
-  { t: "Personal Session", jp: "個人セッション", tag: "INDIVIDUAL",
+  { t: "Personal Session", jp: "個人セッション", tag: "INDIVIDUAL", to: "/personal-session" as const,
     ja: "対話と撮影を通して、自分の内面に静かに向き合うための個人セッション。経営者・表現者・自己探求中の方へ。",
     en: "A personal session of dialogue and photographing to quietly face one's inner self — for executives, artists, and those in inner exploration." },
   { t: "Corporate Program", jp: "企業プログラム", tag: "CORPORATE",
@@ -99,9 +99,16 @@ function Project() {
 
         <div className="grid md:grid-cols-3 gap-px bg-border">
           {programs.map(p => (
-            <div key={p.t} className="bg-background p-8 md:p-10 flex flex-col">
+            <div key={p.t} className="relative bg-background p-8 md:p-10 flex flex-col">
               <p className="font-sans text-[10px] text-ember">{p.tag}</p>
-              <h3 className="font-display text-2xl mt-4">{p.t}</h3>
+              <h3 className="font-display text-2xl mt-4">
+                {p.to ? (
+                  <Link to={p.to} className="group after:absolute after:inset-0 focus-visible:after:outline focus-visible:after:-outline-offset-2">
+                    {p.t} <span className="sr-only">{p.jp}</span>
+                    <span aria-hidden="true" className="inline-block ml-1 transition-transform group-hover:translate-x-1">→</span>
+                  </Link>
+                ) : p.t}
+              </h3>
               <p className="font-jp text-[11px] tracking-[0.3em] text-muted-foreground mt-1">{p.jp}</p>
               <p className="text-sm text-foreground/80 mt-6 leading-loose"><T ja={p.ja} en={p.en} /></p>
             </div>

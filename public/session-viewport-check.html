@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Personal session · viewport check</title>
+<style>
+body{margin:8px;background:#ddd;font:14px/1.25 system-ui}
+nav{display:flex;gap:.6rem;flex-wrap:wrap}
+main{display:flex;align-items:flex-start;gap:12px}
+iframe{border:0;display:block;height:calc(100vh - 86px);background:white}
+button{padding:.32rem .6rem}p{margin:6px 0}
+</style>
+<nav>
+<button onclick="show(320,390,430)">Mobile</button>
+<button onclick="show(375,414)">375 / 414</button>
+<button onclick="show(768)">Tablet</button>
+<button onclick="show(1024)">Laptop</button>
+<button onclick="show(1440)">Desktop</button>
+<button onclick="jump('.ps-hero')">Hero</button>
+<button onclick="jump('.ps-process')">Process</button>
+<button onclick="jump('.ps-cycle')">Cycle</button>
+<button onclick="jump('.ps-months')">Months</button>
+<button onclick="jump('.ps-offers')">Pricing</button>
+<button onclick="jump('.ps-start')">FAQ &amp; Booking</button>
+<button onclick="language('English')">EN</button>
+<button onclick="language('日本語')">JA</button>
+</nav>
+<main></main>
+<script>
+const main=document.querySelector('main')
+function show(...sizes){
+  main.replaceChildren()
+  for(const w of sizes){
+    const box=document.createElement('section'),frame=document.createElement('iframe'),status=document.createElement('p')
+    frame.title='LP '+w
+    frame.width=w
+    frame.src='/personal-session'
+    frame.onload=async()=>{
+      const doc=frame.contentDocument
+      await doc.fonts.ready
+      function check(){
+        const info=['.ps-lead','.ps-booking h2'].map(s=>{
+          const element=doc.querySelector(s)
+          return Math.round(element.offsetHeight/parseFloat(frame.contentWindow.getComputedStyle(element).lineHeight))
+        })
+        status.textContent=w+'px / overflow '+(doc.documentElement.scrollWidth-frame.contentWindow.innerWidth)+'px / lines '+info.join(' / ')
+      }
+      const observer=new ResizeObserver(check)
+      observer.observe(doc.body)
+      check()
+    }
+    box.append(status,frame)
+    main.append(box)
+  }
+}
+function jump(selector){
+  for (const frame of main.querySelectorAll('iframe')){
+    const row=frame.contentDocument.querySelector(selector)
+    frame.contentWindow.scrollBy({top:row.getBoundingClientRect().top-85,behavior:'instant'})
+  }
+}
+function language(name){
+  for (const frame of main.querySelectorAll('iframe')){
+    frame.contentDocument.querySelector('button[aria-label="'+name+'"]').click()
+  }
+}
+show(320,390,430)
+</script>
+</html>

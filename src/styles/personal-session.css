@@ -1,0 +1,240 @@
+.ps-page {
+  --rule: 1px solid var(--border);
+  --inset: clamp(1.25rem, 6vw, 5rem);
+  --space: clamp(2rem, 4vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.95;
+  letter-spacing: .055em;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+.ps-wrap { width: min(74rem, 100% - 2 * var(--inset)); margin-inline: auto; }
+.ps-page :is(a, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.ps-page h1, .ps-page h2, .ps-lead { letter-spacing: .075em; font-weight: 400; }
+.ps-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.4rem; }
+.ps-heading h2 { font-size: clamp(1.32rem, 2vw, 1.8rem); line-height: 1.5; text-wrap: balance; }
+.ps-heading > span {
+  font: 500 .72rem/1.6 var(--font-display);
+  letter-spacing: .21em;
+  color: var(--muted-foreground);
+}
+.ps-num, .ps-price { font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+.ps-num { font-size: 1.24rem; letter-spacing: .075em; line-height: 1.2; }
+
+.ps-hero { position: relative; isolation: isolate; padding-block: clamp(3.5rem, 5vw, 5.5rem); }
+.ps-hero img {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto auto;
+  width: 72%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 20%;
+  mask-image: linear-gradient(to right, transparent, #0002 19%, #000 49%);
+}
+.ps-intro { width: 54%; }
+.ps-intro h1 { display: flex; align-items: center; gap: 1em; font-size: clamp(1.05rem, 1.45vw, 1.3rem); }
+.ps-intro h1::before { content: ""; width: 2.4rem; border-top: 1px solid currentColor; }
+.ps-lead { font: 400 clamp(1.75rem, 3.08vw, 2.95rem)/1.55 var(--font-display); margin-block: 1.5rem 1rem; }
+.ps-sub { font-size: clamp(1.15rem, 1.7vw, 1.5rem); margin-bottom: 1.5rem; }
+.ps-intro p + p:not(.ps-sub) { margin-top: .6rem; }
+.ps-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  line-height: 1.6;
+  min-height: 3.4rem;
+  padding: .8rem 1.7rem;
+  margin-top: 2rem;
+  font-size: 1rem;
+  letter-spacing: .08em;
+  border: 1px solid var(--muted-foreground);
+  transition: background-color .25s;
+}
+.ps-action span { font-family: var(--font-jp); }
+.ps-intro .ps-action:hover { background-color: #fff8; }
+
+.ps-process {
+  display: grid;
+  grid-template-columns: 12.5rem 1fr;
+  align-items: start;
+  gap: 2rem;
+  padding-block: var(--space) 2rem;
+  border-bottom: var(--rule);
+}
+.ps-process .ps-heading { display: grid; }
+.ps-process ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.ps-process li { position: relative; text-align: center; padding-inline: .25rem; line-height: 1.5; }
+.ps-process li + li::before { content: ""; position: absolute; inset: 0 auto auto 0; height: 3.5rem; border-left: var(--rule); }
+.ps-process .ps-num { display: block; margin-bottom: .5rem; }
+.ps-process small { display: block; margin-top: .25em; font-size: .84rem; }
+.ps-caption { grid-column: 1/-1; display: flex; justify-content: space-between; gap: 1rem; font-size: .925rem; }
+.ps-caption p, .ps-note, .ps-months small { color: var(--muted-foreground); }
+.ps-caption a { flex: none; text-decoration: underline; text-underline-offset: .42em; text-decoration-thickness: 1px; }
+.ps-caption a:hover { text-decoration-color: transparent; }
+
+.ps-practice, .ps-offers { display: grid; padding-block: var(--space); border-bottom: var(--rule); }
+.ps-practice { grid-template-columns: 1fr 1fr; }
+.ps-cycle { padding-right: var(--space); }
+.ps-cycle svg { display: block; width: min(100%, 25.5rem); margin: 1rem auto 0; font-family: var(--font-display); }
+.ps-months { padding-left: var(--space); border-left: var(--rule); }
+.ps-months ol { margin-top: 1.25rem; }
+.ps-months li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: baseline;
+  gap: .8rem;
+  padding: .75rem .35rem;
+  font-size: clamp(1rem, 1.26vw, 1.14rem);
+  line-height: 1.65;
+}
+.ps-months li + li { border-top: var(--rule); }
+.ps-months small { font-size: .88rem; }
+
+.ps-offers { grid-template-columns: 1.1fr 1fr; scroll-margin-top: 5rem; align-items: center; }
+.ps-offers:focus { outline: none; }
+.ps-full { padding: clamp(1.5rem, 3vw, 2.8rem); background-color: var(--secondary); }
+.ps-full .ps-heading h2 { font-size: clamp(1.65rem, 2.2vw, 2.1rem); }
+.ps-price { margin-block: 1rem; font-size: clamp(2.1rem, 3vw, 2.85rem); line-height: 1.2; }
+.ps-full .ps-price { font-size: clamp(3rem, 4vw, 4rem); }
+.ps-price span { font-size: .62em; }
+.ps-trial { padding-inline: var(--space) 1rem; }
+.ps-trial p + p:not(.ps-note) { margin-top: .65rem; }
+.ps-note { margin-top: 1.3rem; font-size: .92em; line-height: 1.85; }
+
+.ps-start, .ps-faq { border-bottom: var(--rule); }
+.ps-start { display: flex; align-items: center; gap: var(--space); padding: 2.2rem 1.4rem; }
+.ps-start h2, .ps-faq summary { font-size: 1.22rem; }
+.ps-start ol { flex: 1; display: flex; justify-content: space-between; }
+.ps-start li { display: flex; align-items: center; gap: .8rem; }
+.ps-start li + li::before {
+  content: "";
+  width: .62rem;
+  height: .62rem;
+  border: solid var(--muted-foreground);
+  border-width: 1px 1px 0 0;
+  margin-right: clamp(.1rem, 2.5vw, 3.5rem);
+  transform: rotate(45deg);
+}
+.ps-faq summary { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 1.4rem; cursor: pointer; list-style: none; }
+.ps-faq summary::-webkit-details-marker { display: none; }
+.ps-faq summary span { position: relative; width: 1.1rem; border-top: 1px solid; }
+.ps-faq:not([open]) summary span::before { content: ""; position: absolute; inset: -1px 0 auto; border-top: 1px solid; transform: rotate(90deg); }
+.ps-faq dl { padding: 0 1.4rem 1.4rem; max-width: 56rem; }
+.ps-faq dl div { padding-block: 1.25rem; border-top: var(--rule); }
+.ps-faq dt { font-size: 1.08em; }
+.ps-faq dd { color: var(--muted-foreground); margin-top: .5rem; }
+.ps-booking { text-align: center; padding-top: clamp(4rem, 8vw, 7rem); }
+.ps-booking h2 { font-size: clamp(1.35rem, 2.6vw, 2.3rem); line-height: 1.8; text-wrap: balance; }
+.ps-booking .ps-action {
+  background: #304c3c;
+  color: white;
+  border: none;
+  width: min(100%, 29rem);
+  min-height: 4rem;
+  font-size: 1.1rem;
+  margin: 2.2rem auto 1rem;
+  outline-color: var(--foreground);
+}
+.ps-booking a:hover { background: #253b2f; }
+.ps-booking p { font-size: .96rem; }
+
+/* Keep the English reading measure and the diagram independent of the Japanese line lengths. */
+.ps-page:lang(en) { font: 400 1.18rem/1.55 var(--font-display); letter-spacing: .01em; }
+.ps-page:lang(en) :is(h1, h2, .ps-lead) { letter-spacing: .025em; }
+.ps-page:lang(en) h1 { gap: .65rem; }
+.ps-page:lang(en) .ps-heading h2 { font-size: 1.7em; line-height: 1.15; }
+.ps-page:lang(en) .ps-intro p:not(.ps-lead) { max-width: 23em; }
+.ps-page:lang(en) .ps-intro .ps-sub { max-width: 19em; }
+.ps-page:lang(en) .ps-process li { font-size: 1.08rem; line-height: 1.25; }
+.ps-page:lang(en) .ps-process small { font-size: .94rem; }
+.ps-page:lang(en) :is(.ps-caption, .ps-months small) { font-size: 1.04rem; }
+.ps-page:lang(en) .ps-months li { font-size: 1.2rem; }
+.ps-page:lang(en) .ps-months small { grid-column: 2; }
+.ps-page:lang(en) .ps-months li { row-gap: 0; line-height: 1.3; }
+.ps-page:lang(en) .ps-cycle { align-self: center; }
+.ps-page:lang(en) .ps-start h2 { font-size: 1.4em; }
+.ps-page:lang(en) .ps-action { font-size: 1.2rem; letter-spacing: .025em; }
+
+@media (max-width: 68rem) {
+  .ps-process { grid-template-columns: 1fr; }
+  .ps-process .ps-heading { display: flex; }
+  .ps-months small { grid-column: 2; }
+  .ps-months li { row-gap: .12rem; }
+  .ps-cycle { align-self: center; }
+  .ps-start { flex-direction: column; align-items: stretch; gap: 1.6rem; }
+}
+@media (max-width: 56rem) {
+  .ps-practice, .ps-offers { grid-template-columns: minmax(0, 1fr); }
+  .ps-cycle { padding: 0 0 var(--space); }
+  .ps-months { border: none; border-top: var(--rule); padding: var(--space) 0 0; }
+  .ps-months small { grid-column: auto; }
+  .ps-trial { padding: var(--space) 0 0; }
+  .ps-caption { flex-direction: column; align-items: start; }
+  .ps-caption a { align-self: end; }
+  .ps-intro { width: 60%; }
+  .ps-page:lang(en) .ps-intro p:not(.ps-lead) { max-width: 18em; }
+  .ps-hero img { mask-image: linear-gradient(to right, transparent, #0002 29%, #000 60%); }
+  .ps-start, .ps-faq summary, .ps-faq dl { padding-inline: 0; }
+}
+@media (max-width: 48rem) {
+  .ps-hero { --art-height: min(74vw, 22rem); padding-block: calc(var(--art-height) * .66) 0; }
+  .ps-hero img {
+    width: 100%;
+    height: var(--art-height);
+    object-position: 60% 17%;
+    mask-image: linear-gradient(to bottom, #000 40%, transparent 99%);
+  }
+  .ps-intro { width: auto; }
+  .ps-intro h1 { font-size: 1rem; }
+  .ps-intro h1::before { width: 1.6rem; }
+  .ps-lead { font-size: clamp(1.4rem, 6.35vw, 2.3rem); margin-block: 1.2rem .8rem; }
+  .ps-sub { font-size: clamp(1.05rem, 4.5vw, 1.35rem); margin-bottom: 1rem; }
+  .ps-page:lang(en) .ps-lead { font-size: clamp(1.55rem, 7.2vw, 2.5rem); }
+  .ps-page:lang(en) .ps-intro p:not(.ps-lead) { max-width: 26em; }
+  .ps-intro .ps-action { margin-top: 1.6rem; }
+  .ps-process { margin-top: var(--space); border-top: var(--rule); gap: 1.6rem; }
+  .ps-process ol { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 1.5rem; }
+  .ps-process li { width: 25%; padding: 0; letter-spacing: .015em; }
+  .ps-process li:nth-child(5)::before { display: none; }
+  .ps-page:lang(en) .ps-process li { padding-inline: .3rem; }
+  .ps-page:lang(en) .ps-process ol { display: grid; grid-template-columns: 1fr 1fr; }
+  .ps-page:lang(en) .ps-process li { width: auto; }
+  .ps-page:lang(en) .ps-process li:nth-child(odd)::before { display: none; }
+  .ps-page:lang(en) .ps-process li:last-child { grid-column: 1/-1; }
+  .ps-start li { gap: .5rem; }
+  .ps-months li { grid-template-columns: 2rem 1fr auto; padding-inline: 0; gap: .1rem .4rem; }
+  .ps-heading { column-gap: .9rem; }
+  .ps-booking .ps-action { gap: .85rem; font-size: 1rem; min-height: 3.6rem; padding-inline: .5rem; letter-spacing: .04em; }
+  .ps-faq summary { font-size: 1.1rem; }
+}
+@media (max-width: 40rem) {
+  .ps-page { letter-spacing: .035em; }
+  .ps-heading { display: grid; }
+  .ps-process .ps-heading { display: grid; }
+  .ps-start ol { display: grid; gap: .4rem; }
+  .ps-start li { position: relative; gap: 1rem; min-height: 2.8rem; }
+  .ps-start li + li::before { position: absolute; left: .66rem; top: -.68rem; border-width: 0 0 0 1px; height: 1rem; transform: none; }
+  .ps-start .ps-num { width: 1.4rem; text-align: center; }
+  .ps-full { padding: 1.65rem 1.25rem; }
+  .ps-full li + li { margin-top: .3rem; }
+  .ps-offers { scroll-margin-top: 4rem; }
+  .ps-price { letter-spacing: .025em; }
+  .ps-page:lang(en) .ps-faq summary { letter-spacing: 0; }
+}
+@media (max-width: 26rem) {
+  .ps-months small { grid-column: 2; }
+  .ps-process li { font-size: .92rem; }
+  .ps-process .ps-num { font-size: 1.14rem; }
+  .ps-action { padding-inline: 1rem; }
+  .ps-lead { letter-spacing: .045em; }
+  .ps-booking .ps-action { font-size: .94rem; }
+}
+@media (max-width: 22rem) {
+  .ps-lead { font-size: 1.3rem; }
+  .ps-booking h2 { font-size: 1.24rem; }
+  .ps-booking .ps-action { font-size: .9rem; gap: .4rem; padding-inline: .25rem; }
+  .ps-page:lang(en) .ps-intro h1::before { display: none; }
+  .ps-full { padding-inline: 1rem; }
+}

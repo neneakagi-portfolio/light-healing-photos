@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ProjectRouteImport } from './routes/project'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as PersonalSessionRouteImport } from './routes/personal-session'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BiographyRouteImport } from './routes/biography'
@@ -31,6 +32,11 @@ const ProjectRoute = ProjectRouteImport.update({
 const PortfolioRoute = PortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PersonalSessionRoute = PersonalSessionRouteImport.update({
+  id: '/personal-session',
+  path: '/personal-session',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsRoute = NewsRouteImport.update({
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/biography': typeof BiographyRoute
   '/contact': typeof ContactRoute
   '/news': typeof NewsRoute
+  '/personal-session': typeof PersonalSessionRoute
   '/portfolio': typeof PortfolioRoute
   '/project': typeof ProjectRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/biography': typeof BiographyRoute
   '/contact': typeof ContactRoute
   '/news': typeof NewsRoute
+  '/personal-session': typeof PersonalSessionRoute
   '/portfolio': typeof PortfolioRoute
   '/project': typeof ProjectRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/biography': typeof BiographyRoute
   '/contact': typeof ContactRoute
   '/news': typeof NewsRoute
+  '/personal-session': typeof PersonalSessionRoute
   '/portfolio': typeof PortfolioRoute
   '/project': typeof ProjectRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/biography'
     | '/contact'
     | '/news'
+    | '/personal-session'
     | '/portfolio'
     | '/project'
     | '/sitemap.xml'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/biography'
     | '/contact'
     | '/news'
+    | '/personal-session'
     | '/portfolio'
     | '/project'
     | '/sitemap.xml'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/biography'
     | '/contact'
     | '/news'
+    | '/personal-session'
     | '/portfolio'
     | '/project'
     | '/sitemap.xml'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   BiographyRoute: typeof BiographyRoute
   ContactRoute: typeof ContactRoute
   NewsRoute: typeof NewsRoute
+  PersonalSessionRoute: typeof PersonalSessionRoute
   PortfolioRoute: typeof PortfolioRoute
   ProjectRoute: typeof ProjectRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -155,6 +168,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio'
       fullPath: '/portfolio'
       preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personal-session': {
+      id: '/personal-session'
+      path: '/personal-session'
+      fullPath: '/personal-session'
+      preLoaderRoute: typeof PersonalSessionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/news': {
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   BiographyRoute: BiographyRoute,
   ContactRoute: ContactRoute,
   NewsRoute: NewsRoute,
+  PersonalSessionRoute: PersonalSessionRoute,
   PortfolioRoute: PortfolioRoute,
   ProjectRoute: ProjectRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
