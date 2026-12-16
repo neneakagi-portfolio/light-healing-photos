@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { T, useLang } from "@/components/LanguageProvider";
@@ -91,7 +92,7 @@ const questions = {
   ],
 };
 
-function Heading({ ja, en, label }: { ja: string; en: string; label: string }) {
+function Heading({ ja, en, label }: { ja: ReactNode; en: ReactNode; label: string }) {
   const { lang } = useLang();
   return (
     <div className="ps-heading">
@@ -131,11 +132,11 @@ function Process() {
   const { lang } = useLang();
   return (
     <section className="ps-process">
-      <Heading ja="心象写真の7つのプロセス" en="The seven steps of 心象写真" label="PROCESS" />
+      <Heading ja={<>心象写真の<span>7つのプロセス</span></>} en={<>The seven steps of <span lang="ja">心象写真</span></>} label="PROCESS" />
       <ol>
         {processSteps[lang].map((step, i) => (
           <li key={step}>
-            <span className="ps-num">0{i + 1}</span>{step}
+            <span className="ps-num">{String(i + 1).padStart(2, "0")}</span>{step}
             {i === 2 && <small><T ja="（約2分）" en="(about 2 min)" /></small>}
           </li>
         ))}
@@ -192,7 +193,7 @@ function Program() {
       <ol>
         {months[lang].map(([topic, focus], i) => (
           <li key={topic}>
-            <span className="ps-num">0{i + 1}</span>
+            <span className="ps-num">{String(i + 1).padStart(2, "0")}</span>
             <span>{topic}</span>
             <small>{focus}</small>
           </li>
@@ -239,7 +240,7 @@ function Start() {
         <Heading ja="ご利用の流れ" en="How to start" label="HOW TO START" />
         <ol>
           {steps.map((step, i) => (
-            <li key={step}><span className="ps-num">0{i + 1}</span>{step}</li>
+            <li key={step}><span className="ps-num">{String(i + 1).padStart(2, "0")}</span>{step}</li>
           ))}
         </ol>
       </section>
