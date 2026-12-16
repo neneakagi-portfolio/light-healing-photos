@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
-import { T, useLang } from "@/components/LanguageProvider";
+import { LanguageScope, T, useLang } from "@/components/LanguageProvider";
 import artwork from "@/assets/personal-session.jpg";
 import sessionCss from "@/styles/personal-session.css?url";
 
@@ -17,6 +17,8 @@ const alt = {
 const trialUrl: string | null = null;
 
 export const Route = createFileRoute("/personal-session")({
+  validateSearch: (search: Record<string, unknown>): { lang?: "ja" | "en" } =>
+    search.lang === "ja" || search.lang === "en" ? { lang: search.lang } : {},
   head: () => ({
     meta: [
       { title },
@@ -109,7 +111,7 @@ function Hero() {
       <img src={artwork} alt={alt[lang]} width={1108} height={1477} fetchPriority="high" />
       <div className="ps-wrap">
         <div className="ps-intro">
-          <h1><T ja="心象写真 個人セッション" en={<><span lang="ja">心象写真</span> Personal Session</>} /></h1>
+          <h1><T ja={<span><span translate="no">心象写真</span> 個人セッション</span>} en={<><span lang="ja" translate="no">心象写真</span> Personal Session</>} /></h1>
           <p className="ps-lead">
             <T ja={<>気づきから、選択へ。<br />選択から、新しい人生へ。</>}
                en={<>From awareness to choice.<br />From choice to a new life.</>} />
@@ -132,7 +134,7 @@ function Process() {
   const { lang } = useLang();
   return (
     <section className="ps-process">
-      <Heading ja={<>心象写真の<span>7つのプロセス</span></>} en={<>The seven steps of <span lang="ja">心象写真</span></>} label="PROCESS" />
+      <Heading ja={<><span translate="no">心象写真</span>の<span>7つのプロセス</span></>} en={<>The seven steps of <span lang="ja" translate="no">心象写真</span></>} label="PROCESS" />
       <ol>
         {processSteps[lang].map((step, i) => (
           <li key={step}>
@@ -144,7 +146,7 @@ function Process() {
       <div className="ps-caption">
         <p><T ja={<>撮影と編集はご自身で行います。<span>特別な撮影技術は必要ありません。</span></>}
               en="You take and edit the photographs yourself. No special photography skills are needed." /></p>
-        <Link to="/about"><T ja="心象写真について詳しく知る" en="Learn more about 心象写真" /> <span aria-hidden="true">→</span></Link>
+        <Link to="/about"><T ja={<><span translate="no">心象写真</span>について詳しく知る</>} en={<>Learn more about <span lang="ja" translate="no">心象写真</span></>} /> <span aria-hidden="true">→</span></Link>
       </div>
     </section>
   );
@@ -154,33 +156,34 @@ function Cycle() {
   const { lang } = useLang();
   const ja = lang === "ja";
   const steps = ja ? ["気づく", "考える", "選ぶ", "行動する", "振り返る"] : ["Notice", "Think", "Choose", "Act", "Reflect"];
-  const points = [[200, 25], [337, 115], [282, 270], [118, 270], [63, 115]];
-  const summary = ja ? "自律。自分の人生を自分で選ぶ。" : "Autonomy. Choose your own path in life. ";
+  const name = ja ? "自律" : "Autonomy";
+  const meaning = ja ? "自分の人生を自分で選ぶ" : "Choose your own path in life";
+  const summary = [name, meaning, [...steps, steps[0]].join(" → ")].join(ja ? "。" : ". ");
   return (
-    <section className="ps-cycle">
+    <section className="ps-cycle" id="cycle">
       <Heading ja="自律の循環" en="The cycle of autonomy" label="CYCLE" />
-      <svg viewBox="0 0 400 298" role="img" aria-label={summary + [...steps, steps[0]].join(" → ")}>
-        <defs>
-          <marker id="ps-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
-            <path d="M1 1 L7 4 L1 7" fill="none" stroke="currentColor" />
-          </marker>
-        </defs>
-        <g stroke="currentColor" strokeWidth="1" fill="none" markerEnd="url(#ps-arrow)">
-          <path d="M244 34 Q284 48 305 87" />
-          <path d="M318 141 Q321 200 286 242" />
-          <path d="M236 271 Q200 282 164 271" />
-          <path d="M114 242 Q79 200 82 141" />
-          <path d="M95 87 Q116 48 156 34" />
-        </g>
-        <g fill="currentColor" textAnchor="middle" fontSize={ja ? 19 : 23}>
-          {steps.map((word, i) => <text key={word} x={points[i][0]} y={points[i][1]}>{word}</text>)}
-          <text x="200" y="132" fontSize={ja ? 33 : 35}>{ja ? "自律" : "Autonomy"}</text>
-          <text x="200" y="172" fontSize={ja ? 17 : 21}>
-            {ja ? "自分の人生を" : "Choose your own"}
-            <tspan x="200" dy="27">{ja ? "自分で選ぶ" : "path in life"}</tspan>
-          </text>
-        </g>
-      </svg>
+      {/* Keep labels in the same translatable HTML as the body. Only the arrows are SVG. */}
+      <div className="ps-diagram" role="img" aria-label={summary}>
+        <svg viewBox="0 0 400 298" aria-hidden="true" focusable="false">
+          <defs>
+            <marker id="ps-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M1 1 L7 4 L1 7" fill="none" stroke="currentColor" />
+            </marker>
+          </defs>
+          <g stroke="currentColor" strokeWidth="1" fill="none" markerEnd="url(#ps-arrow)">
+            <path d="M244 34 Q284 48 305 87" />
+            <path d="M318 141 Q321 200 286 242" />
+            <path d="M236 271 Q200 282 164 271" />
+            <path d="M114 242 Q79 200 82 141" />
+            <path d="M95 87 Q116 48 156 34" />
+          </g>
+        </svg>
+        <div className="ps-cycle-steps">
+          {steps.map((word) => <span key={word}>{word}</span>)}
+        </div>
+        <span className="ps-cycle-name">{name}</span>
+        <span className="ps-cycle-meaning">{meaning}</span>
+      </div>
     </section>
   );
 }
@@ -222,8 +225,8 @@ function Sessions() {
         <Heading ja="トライアルセッション" en="Trial session" label="TRIAL" />
         <p className="ps-price"><span><T ja="90分" en="90 min" /> ／ </span>¥16,500</p>
         <p><T ja="マンツーマン" en="One-to-one" /></p>
-        <p><T ja={<>心象写真を実際に体験しながら、<span>現在の課題や目的を整理し、</span><span>継続プログラムへの参加を検討する。</span></>}
-              en="Experience 心象写真, clarify your current challenges and goals, and consider whether the full program is right for you." /></p>
+        <p><T ja={<><span translate="no">心象写真</span>を実際に体験しながら、<span>現在の課題や目的を整理し、</span><span>継続プログラムへの参加を検討する。</span></>}
+              en={<>Experience <span lang="ja" translate="no">心象写真</span>, clarify your current challenges and goals, and consider whether the full program is right for you.</>} /></p>
         <p className="ps-note"><T ja={<>トライアルのみの参加も可能です。<span>本セッションへの参加は任意です。</span></>}
               en="You may take the trial on its own. Joining the full program is optional." /></p>
       </section>
@@ -273,22 +276,39 @@ function Booking() {
 }
 
 function PersonalSession() {
-  const { lang } = useLang();
+  const site = useLang();
+  const lang = Route.useSearch().lang ?? site.lang;
+  const navigate = Route.useNavigate();
+
+  function selectLanguage(next: typeof lang) {
+    site.setLang(next);
+    void navigate({
+      search: (prev) => ({ ...prev, lang: next }),
+      hash: (prev) => prev,
+      replace: true,
+      resetScroll: false,
+      hashScrollIntoView: false,
+    });
+  }
+
   return (
-    <SiteLayout>
-      <article className="ps-page" lang={lang}>
-        <Hero />
-        <div className="ps-wrap">
-          <Process />
-          <div className="ps-practice">
-            <Cycle />
-            <Program />
+    <LanguageScope lang={lang} setLang={selectLanguage}>
+      <SiteLayout>
+        {/* A translator may have wrapped the previous language's text nodes. */}
+        <article key={lang} className="ps-page" lang={lang}>
+          <Hero />
+          <div className="ps-wrap">
+            <Process />
+            <div className="ps-practice">
+              <Cycle />
+              <Program />
+            </div>
+            <Sessions />
+            <Start />
+            <Booking />
           </div>
-          <Sessions />
-          <Start />
-          <Booking />
-        </div>
-      </article>
-    </SiteLayout>
+        </article>
+      </SiteLayout>
+    </LanguageScope>
   );
 }

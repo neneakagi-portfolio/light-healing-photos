@@ -26,6 +26,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (typeof document !== "undefined") document.documentElement.lang = l;
   };
 
+  return <LanguageScope lang={lang} setLang={setLang}>{children}</LanguageScope>;
+}
+
+// A bilingual page can supply the language from a shared link on the first render.
+export function LanguageScope({ lang, setLang, children }: Pick<LangCtx, "lang" | "setLang"> & { children: ReactNode }) {
   return (
     <Ctx.Provider value={{ lang, setLang, toggle: () => setLang(lang === "ja" ? "en" : "ja") }}>
       {children}

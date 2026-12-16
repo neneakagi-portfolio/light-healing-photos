@@ -77,8 +77,37 @@
 
 .ps-practice, .ps-offers { display: grid; padding-block: var(--space); border-bottom: var(--rule); }
 .ps-practice { grid-template-columns: 1fr 1fr; }
-.ps-cycle { padding-right: var(--space); }
-.ps-cycle svg { display: block; width: min(100%, 25.5rem); margin: 1rem auto 0; font-family: var(--font-display); }
+.ps-cycle { padding-right: var(--space); scroll-margin-top: 6.5rem; }
+.ps-diagram {
+  position: relative;
+  width: min(100%, 25.5rem);
+  aspect-ratio: 400 / 298;
+  container-type: inline-size;
+  margin: 1rem auto 0;
+  font-family: var(--font-display);
+  text-align: center;
+  line-height: 1.25;
+}
+.ps-diagram svg { display: block; width: 100%; }
+.ps-diagram span { position: absolute; transform: translate(-50%, -50%); }
+.ps-cycle-steps span { font-size: max(.875rem, 4.75cqi); white-space: nowrap; }
+.ps-cycle-steps span:nth-child(1) { left: 50%; top: 6%; }
+.ps-cycle-steps span:nth-child(2) { left: 84.25%; top: 36%; }
+.ps-cycle-steps span:nth-child(3) { left: 70.5%; top: 88%; }
+.ps-cycle-steps span:nth-child(4) { left: 29.5%; top: 88%; }
+.ps-cycle-steps span:nth-child(5) { left: 15.75%; top: 36%; }
+.ps-cycle-name { left: 50%; top: 40.5%; font-size: 8.25cqi; }
+.ps-cycle-meaning {
+  left: 50%;
+  top: 60%;
+  width: 6.5em;
+  font-size: max(.82rem, 4.25cqi);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.ps-diagram:lang(en) .ps-cycle-steps span { font-size: 5.75cqi; }
+.ps-diagram:lang(en) .ps-cycle-name { font-size: 8.75cqi; }
+.ps-diagram:lang(en) .ps-cycle-meaning { width: 46%; font-size: 5.25cqi; line-height: 1.3; }
 .ps-months { padding-left: var(--space); border-left: var(--rule); }
 .ps-months ol { margin-top: 1.25rem; }
 .ps-months li {
